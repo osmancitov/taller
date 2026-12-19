@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El déficit de la banda · Taller Osmancito</title>
+<meta name="description" content="Una gráfica que dice si una serie de ciclos gana más o menos de lo que acostumbra.">
+<link rel="icon" href="https://osmancitov.github.io/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="El déficit de la banda">
+<meta property="og:description" content="Una gráfica que dice si una serie de ciclos gana más o menos de lo que acostumbra.">
+<meta property="og:url" content="https://osmancitov.github.io/taller/html/261219_el-deficit-de-la-banda.html">
+<meta property="og:image" content="https://osmancitov.github.io/taller/img/261219_el-deficit-de-la-banda.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="El hilo tenso: una figura solitaria de espaldas ante un hilo tenso del que cuelgan nudos, en una llanura brumosa, al estilo de Caspar David Friedrich">
+<link rel="stylesheet" href="/css/base.css">
+<style>html{color-scheme:dark}body{margin:auto;max-width:680px;padding:24px}img{display:block;max-width:100%;height:auto;margin:24px auto}h1,h2{line-height:1.2}li{margin:12px 0}h2{margin:36px 0 24px}body{overflow-wrap:break-word}pre{margin:24px 0;padding:16px;background:#0f0c08;border-left:2px solid #a8783a;font-size:0.85em;line-height:1.6;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace}</style>
+</head>
+<body>
+<main>
+<p>19 de diciembre de 2026</p>
+<h1>El déficit de la banda</h1>
+<a href="../img/261219_el-deficit-de-la-banda.jpg"><img src="../img/261219_el-deficit-de-la-banda.jpg" alt="El hilo tenso: una figura solitaria de espaldas ante un hilo tenso del que cuelgan nudos, en una llanura brumosa, al estilo de Caspar David Friedrich" width="1536" height="1024"></a>
+<p>Una gráfica que dice si una serie de ciclos gana más o menos de lo que acostumbra. Trabaja sobre los ciclos de La Banda del Rango y cuenta victorias, no precios.</p>
+<h2>Qué es</h2>
+<p>El método toma los ciclos de La Banda del Rango y mide cómo se reparten sus victorias. Un <strong>token</strong> es la unidad en que se compra y se vende un activo digital. La <strong>banda</strong> son dos bordes calculados sobre el propio precio del token: se mira una <strong>ventana</strong> de quince horas, que son novecientas velas de un minuto; se toma el <strong>máximo</strong> y el <strong>mínimo</strong> de la ventana; el <strong>eje</strong> es el promedio de los dos; y cada borde queda a una distancia del eje igual al 22 % del <strong>rango</strong>, que es la distancia entre el máximo y el mínimo.</p>
+<p>Un <strong>ciclo</strong> es una compra con su venta: empieza cuando el precio cruza hacia arriba el borde de arriba y termina cuando baja y toca el borde de abajo. Un ciclo es una <strong>victoria</strong> cuando termina con resultado positivo, ya restada la <strong>fricción</strong>, que es lo que cuesta entrar y salir; si el resultado es negativo, es una derrota.</p>
+<p>La <strong>serie</strong> son todos los ciclos de un token, en el orden en que ocurrieron. La <strong>referencia</strong> es el porcentaje de victorias de toda la serie.</p>
+<p>El <strong>déficit</strong> es la distancia entre el porcentaje de victorias de un tramo de la serie y la referencia. Se mide en <strong>puntos porcentuales</strong>: un punto porcentual es la diferencia entre dos porcentajes, así que pasar del 30 % al 33 % son tres puntos.</p>
+<h2>Las dos curvas</h2>
+<p>La primera curva es la <strong>ventana de 30</strong>. Para cada ciclo se toman los treinta ciclos que terminan en él, se cuenta cuántos ganaron y se compara su porcentaje con la referencia. El resultado se mide en puntos: si la ventana gana el 33 % y la referencia es 30,6 %, la curva marca +2,4. Cada ciclo dentro de la ventana vale 3,33 puntos, porque cien dividido entre treinta da 3,33, y una victoria más o una menos mueve la curva esa cantidad.</p>
+<p>La segunda curva es la <strong>acumulada</strong>. Para cada ciclo se cuentan las victorias desde el primer ciclo hasta ese, y se dibuja el porcentaje de victorias, no la distancia a la referencia. Empieza a dibujarse en el ciclo 30: al principio la serie tiene pocos ciclos, un solo resultado mueve el porcentaje decenas de puntos, y ese arranque rompe la escala.</p>
+<h2>La gráfica</h2>
+<p>La gráfica lleva dos ejes: a la izquierda, los puntos de la ventana de 30; a la derecha, el porcentaje de victorias de la acumulada. Una raya horizontal marca la referencia. El nombre del token va en el título, junto a los parámetros de la banda. El eje de ciclos empieza en el 30 y el eje vertical se ajusta a lo que ocupan las curvas, sin aire de más.</p>
+<h2>Cómo se usa</h2>
+<ol>
+<li>Se eligen los ciclos de La Banda del Rango de un token: ventana de quince horas, bordes al 22 % del rango, compra al cruzar arriba y venta al cruzar abajo.</li>
+<li>Se marca cada ciclo como victoria o derrota, según su resultado después de la fricción.</li>
+<li>Se cuenta la referencia: victorias de la serie entre ciclos de la serie.</li>
+<li>Se calcula la ventana de 30 en cada ciclo, desde el trigésimo, y se mide en puntos contra la referencia.</li>
+<li>Se calcula la acumulada en cada ciclo, en porcentaje de victorias.</li>
+<li>Se dibujan las dos curvas con los dos ejes, la raya de la referencia, el token en el título y los ejes recortados.</li>
+</ol>
+<h2>El ejemplo</h2>
+<p>El ejemplo se hizo con SOXL:</p>
+<pre>SOXL
+144 ciclos
+44 victorias
+referencia: 30,6 %
+
+la ventana que más sube
+cierra en el ciclo 62
+43,3 % = +12,8 puntos
+
+la que más baja
+cierra en el ciclo 36
+−10,6 puntos
+
+la acumulada, del ciclo 30 al 144
+entre 26,8 % y 35,5 %
+cierra en la referencia</pre>
+<p>La ventana más alta se repite cerrando en los ciclos 65, 66 y 67. La acumulada se mueve cerca de la referencia: entre el ciclo 30 y el 144 no se aparta más de cinco puntos.</p>
+<p>© 2026 Osmancito</p>
+</main>
+<p><a href="../taller.html">Volver</a></p>
+</body>
+</html>
