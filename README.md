@@ -8,6 +8,7 @@ Aquí se estudia y se prueba. Los cuadernos guardan preguntas, notas, frases y h
 
 ## Cuadernos
 
+- [La Banda del Rango](md/261219_la-banda-del-rango.md) · 19 de diciembre de 2026.
 - [Elementos de estilo](md/261025_elementos-de-estilo.md) · 25 de octubre de 2026.
 - [La confianza de la confianza](md/261005_confianza-confianza.md) · 5 de octubre de 2026.
 - [La chuleta de Debian](md/261001_chuleta-debian.md) · 1 de octubre de 2026.
