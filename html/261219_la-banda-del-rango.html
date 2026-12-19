@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Banda del Rango · Taller Osmancito</title>
+<meta name="description" content="Un método que compra y vende un token con dos bordes calculados sobre su propio precio.">
+<link rel="icon" href="https://osmancitov.github.io/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="La Banda del Rango">
+<meta property="og:description" content="Un método que compra y vende un token con dos bordes calculados sobre su propio precio.">
+<meta property="og:url" content="https://osmancitov.github.io/taller/html/261219_la-banda-del-rango.html">
+<meta property="og:image" content="https://osmancitov.github.io/taller/img/261219_la-banda-del-rango.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Los dos bordes: una figura solitaria de espaldas, de pie en una llanura, entre dos bandas de niebla paralelas, al estilo de Ferdinand Hodler">
+<link rel="stylesheet" href="/css/base.css">
+<style>html{color-scheme:dark}body{margin:auto;max-width:680px;padding:24px}img{display:block;max-width:100%;height:auto;margin:24px auto}h1,h2{line-height:1.2}li{margin:12px 0}h2{margin:36px 0 24px}body{overflow-wrap:break-word}</style>
+</head>
+<body>
+<main>
+<p>19 de diciembre de 2026</p>
+<h1>La Banda del Rango</h1>
+<a href="../img/261219_la-banda-del-rango.jpg"><img src="../img/261219_la-banda-del-rango.jpg" alt="Los dos bordes: una figura solitaria de espaldas, de pie en una llanura, entre dos bandas de niebla paralelas, al estilo de Ferdinand Hodler" width="1536" height="1024"></a>
+<p>Un método para decidir cuándo comprar y cuándo vender un token. No mira otros mercados ni noticias: todo sale de su propio precio.</p>
+<h2>Qué es</h2>
+<p>El método trabaja con un solo token y una sola ficha: el gráfico de su precio, vela a vela, en velas de un minuto. Un <strong>token</strong> es la unidad en que se compra y se vende un activo digital. Una <strong>vela</strong> es la marca que deja el precio durante un minuto: el precio con que abre, el más alto, el más bajo y el precio con que cierra.</p>
+<p>La <strong>ventana</strong> es el tramo que se mira: quince horas, que son novecientas velas de un minuto. De la ventana salen dos números: el <strong>máximo</strong>, el precio más alto del tramo, y el <strong>mínimo</strong>, el más bajo.</p>
+<p>El <strong>eje</strong> es el promedio del máximo y del mínimo. No es el precio de ahora: es el centro de la ventana, y se mueve con ella, vela a vela.</p>
+<p>El <strong>rango</strong> es la distancia entre el máximo y el mínimo.</p>
+<h2>La banda</h2>
+<p>La <strong>banda</strong> son dos bordes, uno arriba del eje y otro abajo, a la misma distancia: el 22 % del rango por lado. Sumados, los dos bordes abarcan el 44 % del rango. Ese 22 % es el valor recomendado para esta moneda.</p>
+<ul>
+<li>Borde de arriba: eje + 0,22 × rango.</li>
+<li>Borde de abajo: eje − 0,22 × rango.</li>
+</ul>
+<h2>El ciclo</h2>
+<p>Un <strong>ciclo</strong> es una compra con su venta. Empieza cuando el precio cruza el borde de arriba: ahí se compra. Termina cuando el precio baja y toca el borde de abajo: ahí se vende. Con la venta, el ciclo se cierra y puede empezar el siguiente. Cruzar un borde es pasar de un lado al otro.</p>
+<p>Cada ciclo paga una <strong>fricción</strong> de 0,4: lo que cuesta entrar y salir, que son las comisiones y la diferencia entre el precio que se pide y el que se consigue. El 0,4 se resta al resultado de cada ciclo.</p>
+<h2>Cómo se usa</h2>
+<ol>
+<li>Se elige un token y se miran sus velas de un minuto.</li>
+<li>Se toman las últimas novecientas velas y se sacan el máximo, el mínimo, el eje y el rango.</li>
+<li>Se calculan los dos bordes con el 22 % del rango.</li>
+<li>Se compra cuando el precio cruza el borde de arriba.</li>
+<li>Se vende cuando el precio toca el borde de abajo.</li>
+<li>Al resultado de cada ciclo se le resta 0,4.</li>
+</ol>
+<p>El eje y los bordes se recalculan con cada vela nueva, porque la ventana avanza.</p>
+<p>© 2026 Osmancito</p>
+</main>
+<p><a href="../taller.html">Volver</a></p>
+</body>
+</html>
