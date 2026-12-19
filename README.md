@@ -8,6 +8,7 @@ Aquí se estudia y se prueba. Los cuadernos guardan preguntas, notas, frases y h
 
 ## Cuadernos
 
+- [El déficit de la banda](md/261219_el-deficit-de-la-banda.md) · 19 de diciembre de 2026.
 - [La Banda del Rango](md/261219_la-banda-del-rango.md) · 19 de diciembre de 2026.
 - [Elementos de estilo](md/261025_elementos-de-estilo.md) · 25 de octubre de 2026.
 - [La confianza de la confianza](md/261005_confianza-confianza.md) · 5 de octubre de 2026.
