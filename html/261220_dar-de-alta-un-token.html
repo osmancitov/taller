@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dar de alta un token · Taller Osmancito</title>
+<meta name="description" content="Cómo se suma un token al Observatorio: su línea en la lista, su banda y su serie horneada.">
+<link rel="icon" href="https://osmancitov.github.io/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_VE">
+<meta property="og:title" content="Dar de alta un token">
+<meta property="og:description" content="Cómo se suma un token al Observatorio: su línea en la lista, su banda y su serie horneada.">
+<meta property="og:url" content="https://osmancitov.github.io/taller/html/261220_dar-de-alta-un-token.html">
+<meta property="og:image" content="https://osmancitov.github.io/taller/img/261220_dar-de-alta-un-token.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="La pieza nueva: una rueda de latón recién labrada en el hueco de un mecanismo de madera, sobre el banco de un taller, al estilo de Alberto Durero">
+<link rel="stylesheet" href="/css/base.css">
+<style>html{color-scheme:dark}body{margin:auto;max-width:680px;padding:24px}img{display:block;max-width:100%;height:auto;margin:24px auto}h1,h2{line-height:1.2}li{margin:12px 0}h2{margin:36px 0 24px}body{overflow-wrap:break-word}pre{overflow-x:auto;padding:16px;border:1px solid #2a3140;border-radius:8px}code{font-size:.92em}</style>
+</head>
+<body>
+<main>
+<p>20 de diciembre de 2026</p>
+<h1>Dar de alta un token</h1>
+<a href="../img/261220_dar-de-alta-un-token.jpg"><img src="../img/261220_dar-de-alta-un-token.jpg" alt="La pieza nueva: una rueda de latón recién labrada en el hueco de un mecanismo de madera, sobre el banco de un taller, al estilo de Alberto Durero" width="1536" height="1024"></a>
+<p>El procedimiento para sumar un token al Observatorio: su línea en la lista, su banda, su ventana y su serie horneada.</p>
+<h2>Qué es</h2>
+<p>Un <strong>token</strong> es la unidad en que se compra y se vende un activo digital. El <strong>Observatorio</strong> es la sala del sitio que mira el mercado; sus páginas son el Monitor, Registros y Exec. <strong>Dar de alta</strong> un token es sumarlo al Observatorio para que el Monitor y el registro lo enseñen junto a los demás, sin abrir una página nueva.</p>
+<p>Todo lo que cambia de un token a otro vive en una sola lista: <code>mercado/fondos/monitor-sox/tokens.mjs</code>. Las páginas leen esa lista. De ahí salen el menú de tokens, el título de la página, su descripción, la ventana, la banda y el programa que dibuja las gráficas. Por eso dar de alta un token es agregar una entrada a la lista y nada más.</p>
+<h2>La entrada de la lista</h2>
+<p>Una entrada lleva nueve datos:</p>
+<ul>
+<li><strong>nombre</strong>: la palabra que va en el menú, como «EDEN».</li>
+<li><strong>titulo</strong>: el título de la pestaña de su página, como «Monitor EDEN».</li>
+<li><strong>modulo</strong>: el programa que dibuja sus gráficas. Hay dos: <code>./monitor-sox.mjs</code> para la pareja SOXL y SOXS, y <code>./monitor-token.mjs</code> para un token solo.</li>
+<li><strong>fichas</strong>: las fichas que se enseñan, que son los nombres con que se compra y se vende, como SOXL o EDEN.</li>
+<li><strong>simbolos</strong>: los pares de Binance de donde salen sus velas, como <code>EDENUSDT</code>; el primero es el que manda.</li>
+<li><strong>ventana</strong>: las velas de un minuto que se miran. Novecientas son quince horas; mil doscientas, veinte.</li>
+<li><strong>banda</strong>: cómo se calculan los dos bordes del ciclo. <code>fijo</code> es el tanto por ciento del eje, que es el método del SOX; <code>rango</code> es k × el rango de la ventana, que es el método del estudio del 19 de diciembre de 2026.</li>
+<li><strong>k</strong>: el número que multiplica el rango en la banda de rango, y el que usa el Monitor para dibujar su banda.</li>
+<li><strong>descripcion</strong>: una línea que dice qué mira ese token; va en la descripción de la página.</li>
+</ul>
+<p>El de EDEN, que es el caso de un token solo:</p>
+<pre><code>EDEN: {
+  nombre: 'EDEN', titulo: 'Monitor EDEN', modulo: './monitor-token.mjs',
+  fichas: ['EDEN'], simbolos: ['EDENUSDT'],
+  ventana: 1200, banda: { modo: 'rango', valor: 0.4 }, k: 0.4,
+  descripcion: 'EDEN contra su banda de 20 horas: el ciclo, su precio real y la fricción.',
+},</code></pre>
+<p>El orden del menú está en <code>ORDEN</code>, al final de la lista. Los tokens salen en ese orden y el primero es el que abre la página cuando no se elige ninguno.</p>
+<h2>La banda y la ventana</h2>
+<p>La ventana y la k no se adivinan: salen de estudiar los ciclos del token sobre una serie larga de velas de un minuto. El estudio del 19 de diciembre de 2026 dejó las dos que están en la lista: el SOX con quince horas y k 0,22, y el EDEN con veinte horas y k 0,40. La <strong>fricción</strong>, que es lo que cuesta entrar y salir, es la misma para todos, 0,4, y no se cambia por token: vive en el motor.</p>
+<p>La banda fija del SOX es el método de las novecientas velas y el cuatro por ciento, congelado el 11 de diciembre de 2026. Lo comparten el Monitor, el Executor y el Vigía, así que no se toca desde la página: un token nuevo lleva su propia banda y no cambia la del SOX.</p>
+<h2>El registro</h2>
+<p>El Monitor baja las velas en el momento en que se abre la página, porque necesita el precio de ahora: son 90.000 velas de un minuto, unos veinte segundos en una conexión rápida y más en un teléfono. El registro no las necesita: enseña la serie entera de ciclos, que cambia poco, y por eso la lee de un archivo horneado, <code>mercado/fondos/monitor-sox/registro-&lt;token&gt;.json</code>, como el registro del SOX lee el suyo.</p>
+<p>Ese archivo lo escribe <code>.github/registro-tokens.mjs</code>, que recorre la lista y hornea la serie de cada token cuyo módulo es el de un token solo. Lo corre el flujo de la tabla de cruces, dos veces al día, y lo guarda en el repositorio junto con la tabla. Un token nuevo queda horneado en la pasada siguiente, sin tocar el programa.</p>
+<h2>Cómo se usa</h2>
+<ol>
+<li>Se estudia el token y se deciden su ventana y su k.</li>
+<li>Se agrega su entrada a <code>tokens.mjs</code>, con los nueve datos.</li>
+<li>Se agrega su nombre a <code>ORDEN</code>, en el puesto donde va en el menú.</li>
+<li>Se corre <code>.github/registro-tokens.mjs</code> para hornear su serie, y se guarda el archivo.</li>
+<li>Se abren el Monitor y el registro en el sitio publicado y se comprueba que el token sale en el menú, que sus gráficas se dibujan y que sus cifras tienen número.</li>
+<li>Se mira el registro en una pantalla angosta: la curva tiene que caber en el ancho de la pantalla, sin que la página se vaya de lado.</li>
+</ol>
+<h2>Lo que se comprueba</h2>
+<ul>
+<li>El menú de tokens de las dos páginas sale de la lista, así que un token nuevo aparece solo; si no aparece, falta en <code>ORDEN</code>.</li>
+<li>Las pruebas de estructura y navegación pasan: <code>node --test pruebas/estructura-sitio.mjs pruebas/navegacion-compacta.mjs pruebas/monitor-integrado.mjs</code>.</li>
+<li>El registro dice «sin dato» y lo explica cuando el archivo horneado no está; nunca deja un hueco vacío.</li>
+<li>La curva del registro lleva la regla de ancho completo en el estilo de la página. Sin ella el lienzo mide 1200 píxeles y en el teléfono se sale de la pantalla.</li>
+<li>El token nuevo no cambia el método del SOX: su banda fija, su ventana y su fricción siguen como están, porque el Executor y el Vigía los comparten.</li>
+</ul>
+<p>© 2026 Osmancito</p>
+</main>
+<p><a href="../taller.html">Volver</a></p>
+</body>
+</html>

@@ -8,6 +8,7 @@ Aquí se estudia y se prueba. Los cuadernos guardan preguntas, notas, frases y h
 
 ## Cuadernos
 
+- [Dar de alta un token](md/261220_dar-de-alta-un-token.md) · 20 de diciembre de 2026.
 - [El déficit de la banda](md/261219_el-deficit-de-la-banda.md) · 19 de diciembre de 2026.
 - [La Banda del Rango](md/261219_la-banda-del-rango.md) · 19 de diciembre de 2026.
 - [Elementos de estilo](md/261025_elementos-de-estilo.md) · 25 de octubre de 2026.
