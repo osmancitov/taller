@@ -60,4 +60,8 @@ cierra en la referencia
 
 La ventana más alta se repite cerrando en los ciclos 65, 66 y 67. La acumulada se mueve cerca de la referencia: entre el ciclo 30 y el 144 no se aparta más de cinco puntos.
 
+## La norma
+
+Todo token del Registro lleva esta gráfica, con la misma lectura: las dos curvas en por ciento de victorias, una sola escala y la raya de la referencia. La escala es la misma para todos, de 20 a 60, y se ajusta a los datos del token cuando no caben, para que ninguna punta se recorte. La gráfica no se pide ni se configura: entra sola cuando la serie llega a treinta ciclos.
+
 © 2026 Osmancito
