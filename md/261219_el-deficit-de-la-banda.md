@@ -14,26 +14,26 @@ Un **ciclo** es una compra con su venta: empieza cuando el precio cruza hacia ar
 
 La **serie** son todos los ciclos de un token, en el orden en que ocurrieron. La **referencia** es el porcentaje de victorias de toda la serie.
 
-El **déficit** es la distancia entre el porcentaje de victorias de un tramo de la serie y la referencia. Se mide en **puntos porcentuales**: un punto porcentual es la diferencia entre dos porcentajes, así que pasar del 30 % al 33 % son tres puntos.
+El **déficit** es la distancia entre el porcentaje de victorias de un tramo de la serie y la referencia. Se mide en **puntos porcentuales**: un punto porcentual es la diferencia entre dos porcentajes, así que pasar del 30 % al 33 % son tres puntos. En la gráfica esa distancia se lee como porcentaje: las dos curvas van en por ciento de victorias y lo que se apartan de la raya es el déficit.
 
 ## Las dos curvas
 
-La primera curva es la **ventana de 30**. Para cada ciclo se toman los treinta ciclos que terminan en él, se cuenta cuántos ganaron y se compara su porcentaje con la referencia. El resultado se mide en puntos: si la ventana gana el 33 % y la referencia es 30,6 %, la curva marca +2,4. Cada ciclo dentro de la ventana vale 3,33 puntos, porque cien dividido entre treinta da 3,33, y una victoria más o una menos mueve la curva esa cantidad.
+La primera curva es la **ventana de 30**. Para cada ciclo se toman los treinta ciclos que terminan en él, se cuenta cuántos ganaron y se dibuja ese porcentaje: si la ventana gana el 33 % y la referencia es 30,6 %, la curva va 2,4 puntos por encima de la raya. Cada ciclo dentro de la ventana vale 3,33 puntos, porque cien dividido entre treinta da 3,33, y una victoria más o una menos mueve la curva esa cantidad.
 
-La segunda curva es la **acumulada**. Para cada ciclo se cuentan las victorias desde el primer ciclo hasta ese, y se dibuja el porcentaje de victorias, no la distancia a la referencia. Empieza a dibujarse en el ciclo 30: al principio la serie tiene pocos ciclos, un solo resultado mueve el porcentaje decenas de puntos, y ese arranque rompe la escala.
+La segunda curva es la **acumulada**. Para cada ciclo se cuentan las victorias desde el primero hasta ese y se dibuja el porcentaje de victorias de todo lo corrido, en la misma escala que la primera. Empieza a dibujarse en el ciclo 30: al principio la serie tiene pocos ciclos, un solo resultado mueve el porcentaje decenas de puntos, y ese arranque rompe la escala.
 
 ## La gráfica
 
-La gráfica lleva dos ejes: a la izquierda, los puntos de la ventana de 30; a la derecha, el porcentaje de victorias de la acumulada. Una raya horizontal marca la referencia. El nombre del token va en el título, junto a los parámetros de la banda. El eje de ciclos empieza en el 30 y el eje vertical se ajusta a lo que ocupan las curvas, sin aire de más.
+La gráfica lleva una sola escala, en por ciento de victorias, de 20 a 60: a la izquierda, ese porcentaje, y las dos curvas dentro de él. Una raya horizontal marca la referencia, y lo que cada curva se aparta de ella es el déficit. El nombre del token va en el título, junto a los parámetros de la banda. El eje de ciclos empieza en el 30. El suelo y el techo dejan aire a los dos lados: la ventana de 30 llega a apartarse casi veinte puntos de la referencia, así que su pico pasa de cincuenta y se acerca a sesenta sin tocar el borde, y su valle baja de veinticinco sin salirse por abajo.
 
 ## Cómo se usa
 
 1. Se eligen los ciclos de La Banda del Rango de un token: ventana de quince horas, bordes al 22 % del rango, compra al cruzar arriba y venta al cruzar abajo.
 2. Se marca cada ciclo como victoria o derrota, según su resultado después de la fricción.
 3. Se cuenta la referencia: victorias de la serie entre ciclos de la serie.
-4. Se calcula la ventana de 30 en cada ciclo, desde el trigésimo, y se mide en puntos contra la referencia.
+4. Se calcula la ventana de 30 en cada ciclo, desde el trigésimo: el porcentaje de victorias de esos treinta ciclos.
 5. Se calcula la acumulada en cada ciclo, en porcentaje de victorias.
-6. Se dibujan las dos curvas con los dos ejes, la raya de la referencia, el token en el título y los ejes recortados.
+6. Se dibujan las dos curvas en la misma escala de por ciento de victorias, con la raya de la referencia, el token en el título y el eje de ciclos desde el 30.
 
 ## El ejemplo
 
