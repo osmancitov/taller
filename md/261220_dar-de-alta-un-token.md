@@ -57,7 +57,7 @@ Ese archivo lo escribe `.github/registro-tokens.mjs`, que recorre la lista y hor
 2. Se agrega su entrada a `tokens.mjs`, con los nueve datos.
 3. Se agrega su nombre a `ORDEN`, en el puesto donde va en el menú.
 4. Se corre `.github/registro-tokens.mjs` para hornear su serie, y se guarda el archivo.
-5. Se abren el Monitor y el registro en el sitio publicado y se comprueba que el token sale en el menú, que sus gráficas se dibujan y que sus cifras tienen número.
+5. Se abren el Monitor y el registro en el sitio publicado y se comprueba que el token sale en el menú, que se dibujan sus dos gráficas del registro, el déficit de la banda y el tamaño de los cierres, y que sus cifras tienen número.
 6. Se mira el registro en una pantalla angosta: la curva tiene que caber en el ancho de la pantalla, sin que la página se vaya de lado.
 
 ## Lo que se comprueba

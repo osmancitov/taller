@@ -22,9 +22,13 @@ La primera curva es la **ventana de 30**. Para cada ciclo se toman los treinta c
 
 La segunda curva es la **acumulada**. Para cada ciclo se cuentan las victorias desde el primero hasta ese y se dibuja el porcentaje de victorias de todo lo corrido, en la misma escala que la primera. Empieza a dibujarse en el ciclo 30: al principio la serie tiene pocos ciclos, un solo resultado mueve el porcentaje decenas de puntos, y ese arranque rompe la escala.
 
-## La gráfica
+## La gráfica del déficit
 
 La gráfica lleva una sola escala, en por ciento de victorias, de 20 a 60: a la izquierda, ese porcentaje, y las dos curvas dentro de él. Una raya horizontal marca la referencia, y lo que cada curva se aparta de ella es el déficit. El nombre del token va en el título, junto a los parámetros de la banda. El eje de ciclos empieza en el 30. El suelo y el techo dejan aire a los dos lados: la ventana de 30 llega a apartarse casi veinte puntos de la referencia, así que su pico pasa de cincuenta y se acerca a sesenta sin tocar el borde, y su valle baja de veinticinco sin salirse por abajo.
+
+## El tamaño de los cierres
+
+El Registro lleva una gemela de esta gráfica: **El tamaño de los cierres**. Mira los mismos ciclos con las mismas dos curvas, pero en vez de contar victorias mide cuánto gana o pierde cada uno: cada ciclo vale su **cierre**, el resultado en por ciento, ya restada la fricción, que enseñan las cajitas del registro. La **ventana de 30** es el promedio de los últimos treinta cierres; la **acumulada**, el promedio desde el primero hasta ese; y la **referencia**, que es la raya, el promedio de toda la serie. Si una serie cierra en 1,2 % y sus últimos treinta ciclos en 2,5 %, la ventana va 1,3 puntos por encima de la raya. Su escala se ajusta siempre a los datos del token: los cierres van de negativos a positivos y cada token tiene los suyos.
 
 ## Cómo se usa
 
@@ -62,6 +66,6 @@ La ventana más alta se repite cerrando en los ciclos 65, 66 y 67. La acumulada 
 
 ## La norma
 
-Todo token del Registro lleva esta gráfica, con la misma lectura: las dos curvas en por ciento de victorias, una sola escala y la raya de la referencia. La escala es la misma para todos, de 20 a 60, y se ajusta a los datos del token cuando no caben, para que ninguna punta se recorte. La gráfica no se pide ni se configura: entra sola cuando la serie llega a treinta ciclos.
+Todo token del Registro lleva las dos gráficas, y en las dos se lee igual: las mismas dos curvas, la ventana de 30 y la acumulada, y una raya horizontal que marca la referencia. En **El déficit de la banda** las curvas van en por ciento de victorias; en **El tamaño de los cierres**, en el promedio de los cierres, con la raya en su referencia. Cada una lleva una sola escala, ajustada a los datos del token sin recortar las puntas: la del déficit es la de la casa, de 20 a 60 por ciento de victorias, y solo se abre o se cierra cuando los datos del token no caben en ella; la del tamaño se ajusta siempre. Ninguna se pide ni se configura: las dos entran solas cuando la serie llega a treinta ciclos.
 
 © 2026 Osmancito
