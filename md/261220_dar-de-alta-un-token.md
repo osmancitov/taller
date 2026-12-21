@@ -41,7 +41,7 @@ El orden del menú está en `ORDEN`, al final de la lista. Los tokens salen en e
 
 ## La banda y la ventana
 
-La ventana y la k no se adivinan: salen de estudiar los ciclos del token sobre una serie larga de velas de un minuto. El estudio del 19 de diciembre de 2026 dejó las dos que están en la lista: el SOX con quince horas y k 0,22, y el EDEN con veinte horas y k 0,40. La **fricción**, que es lo que cuesta entrar y salir, es la misma para todos, 0,4, y no se cambia por token: vive en el motor.
+La ventana y la k no se adivinan: salen de estudiar los ciclos del token sobre una serie larga de velas de un minuto. El estudio del 19 de diciembre de 2026 dejó el SOX con quince horas y k 0,22 y el EDEN con veinte horas y k 0,40; SOXL y SOXS entraron el 21 de diciembre con la ventana y la k del SOX. Las cuatro están en la lista. La **fricción**, que es lo que cuesta entrar y salir, es la misma para todos, 0,4, y no se cambia por token: vive en el motor.
 
 La banda fija del SOX es el método de las novecientas velas y el cuatro por ciento, congelado el 11 de diciembre de 2026. Lo comparten el Monitor, el Executor y el Vigía, así que no se toca desde la página: un token nuevo lleva su propia banda y no cambia la del SOX.
 
